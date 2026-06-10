@@ -1,0 +1,144 @@
+@import "./styles/fonts.css";
+@import "./styles/theme.css";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: "Cairo", "Tajawal", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-roman: "Cinzel", serif;
+  
+  --color-skyd-white: #ffffff;
+  --color-skyd-green: #0d7377;
+  --color-skyd-mint: #14ffec;
+  --color-skyd-dark: #072a2c;
+}
+
+/* Force Cairo font globally when Arabic language is enabled to make it look exceptionally beautiful */
+html[lang="ar"] {
+  --font-sans: "Cairo", "Tajawal", sans-serif;
+  --font-heading: "Cairo", "Tajawal", sans-serif;
+  font-family: "Cairo", "Tajawal", sans-serif;
+}
+
+html[lang="ar"] * {
+  font-family: "Cairo", "Tajawal", sans-serif !important;
+}
+
+/* Studio 3D Scene Preservation for Exploped Viewer (mimicking slipper video assembly) */
+.studio-3d-scene {
+  perspective: 1200px;
+}
+
+.studio-3d-object {
+  transform-style: preserve-3d;
+}
+
+/* Glassmorphism custom components */
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(13, 115, 119, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(7, 42, 44, 0.03);
+}
+
+.liquid-glass-green {
+  background: rgba(13, 115, 119, 0.04);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(13, 115, 119, 0.15);
+}
+
+.liquid-glass-strong {
+  background: rgba(13, 115, 119, 0.92);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(20, 255, 236, 0.25);
+  box-shadow: 0 10px 40px 0 rgba(7, 42, 44, 0.1);
+}
+
+/* Flowing Oil-in-Glass Background Text Gradient Effect */
+@keyframes flowOil {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.oil-glass-text {
+  background: linear-gradient(135deg, #0d7377 0%, #1a9e85 35%, #0d7377 65%, #072a2c 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: flowOil 8s ease infinite;
+}
+
+.oil-glass-bg {
+  background: linear-gradient(135deg, #0d7377 0%, #1a9e85 50%, #0d7377 100%);
+  background-size: 200% 200%;
+  animation: flowOil 8s ease infinite;
+}
+
+/* Custom pulse animations */
+@keyframes skydPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.03);
+    opacity: 0.9;
+  }
+}
+
+.skyd-pulse-active {
+  animation: skydPulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Floating animation */
+@keyframes bob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.bobbing {
+  animation: bob 4s ease-in-out infinite;
+}
+
+/* Hide scrollbar but keep functional */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Root custom selection colors */
+::selection {
+  background: rgba(13, 115, 119, 0.15);
+  color: #072a2c;
+}
+
+/* Animated vibrant green gradient class for SKYD core identity */
+.skyd-gradient-text {
+  background: linear-gradient(90deg, #10b981 0%, #059669 25%, #14ffec 50%, #059669 75%, #10b981 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: flowOil 4s linear infinite;
+}
+

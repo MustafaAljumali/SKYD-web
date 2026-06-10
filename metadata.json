@@ -1,0 +1,10 @@
+{
+  "name": "SKYD Precision Agriculture",
+  "description": "An advanced smart field intelligence platform presentation combining satellite NDVI, autonomous drone surveillance, and LoRa Ground Sensors.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
